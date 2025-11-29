@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Вопрос по Конституции — учебный чат</title>
+<meta name="description" content="Учебный чат по Конституции Республики Узбекистан и истории независимости. Режимы: чат, тест, блиц, подготовка к тесту." />
+<style>
+  :root{
+    /* чуть темнее и более “бумажно-книжные” тона */
+    --bg:#050914;
+    --bg-soft:#091121;
+    --card:#0d1524;
+    --card-soft:#101a2b;
+    --panel:#111b2c;
+    --border:#263248;
+    --border-soft:#1c2739;
+    --text:#edf2ff;
+    --muted:#9ca7c3;
+    --gold:#f0c96a;
+    --gold-soft:#705b28;
+    --shadow:0 18px 46px rgba(0,0,0,.55);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(90% 110% at 0% 0%, #162345 0%, #050914 55%, #02040a 100%);
+    color:var(--text);
+    font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  }
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(180deg,rgba(5,9,20,.97),rgba(5,9,20,.86));
+    border-bottom:1px solid rgba(240,201,106,.40);
+    backdrop-filter:blur(10px);
+  }
+  .wrap{
+    max-width:1440px;margin:0 auto;
+    padding:10px 16px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:750;letter-spacing:.5px;font-size:15px;
+  }
+  .logo{
+    width:42px;height:42px;
+    border-radius:9px;
+    background:linear-gradient(145deg,#0f192b,#050914);
+    border:1px solid #ffffff26;
+    display:grid;place-items:center;
+    box-shadow:var(--shadow);
+  }
+  .logo:after{content:"🇺🇿";font-size:20px}
+  .muted{color:var(--muted);font-size:12px}
+  .head-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+  .btn{
+    padding:8px 13px;
+    border-radius:6px;
+    border:1px solid var(--border);
+    background:linear-gradient(180deg,#121c2e,#090f1d);
+    color:var(--gold);
+    cursor:pointer;
+    font-size:13px;font-weight:500;
+  }
+  .btn:hover{border-color:var(--gold-soft);background:#10182a}
+  .btn.outline{
+    background:transparent;
+    color:var(--muted);
+    border-color:var(--border-soft);
+  }
+  .btn.outline:hover{
+    color:var(--text);
+    border-color:var(--gold-soft);
+    background:#0b111f;
+  }
+
+  /* ===== LAYOUT ===== */
+  .shell{
+    max-width:1440px;
+    margin:18px auto 24px;
+    padding:0 16px;
+    display:grid;
+    grid-template-columns:minmax(680px,1.1fr) minmax(360px,0.9fr);
+    gap:18px;
+  }
+  body.no-ui .shell{
+    grid-template-columns:1fr;
+  }
+
+  /* ===== STAGE (ЛЕВАЯ ЧАСТЬ) ===== */
+  .hero{
+    position:relative;
+    min-height:76vh;
+    display:flex;
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    padding:10px;
+  }
+  .stage{
+    position:relative;
+    flex:1;
+    height:min(82vh,calc(100vh - 190px));
+    background:#02060f;
+    border:1px solid var(--border-soft);
+    overflow:hidden;
+  }
+  .poster{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    opacity:0;
+    transform:scale(1.04);
+    transition:opacity .9s ease .25s, transform 1.2s ease .25s;
+  }
+  .stage.open .poster{opacity:1;transform:scale(1)}
+
+  .curtain{
+    position:absolute;top:0;bottom:0;width:52%;
+    background:
+      radial-gradient(120% 120% at 50% -20%, rgba(240,201,106,.25), transparent 45%),
+      repeating-linear-gradient(90deg,#141f39 0 12px,#101a33 12px 24px),
+      linear-gradient(180deg,#151f37,#050914);
+    box-shadow:inset -12px 0 24px rgba(0,0,0,.65);
+    border-top:5px solid rgba(240,201,106,.55);
+    transition:transform 1.1s cubic-bezier(.22,.8,.18,1);
+  }
+  .curtain.left{
+    left:0;border-right:2px solid rgba(240,201,106,.75);
+    transform:translateX(0);
+  }
+  .curtain.right{
+    right:0;border-left:2px solid rgba(240,201,106,.75);
+    transform:translateX(0);
+  }
+  .stage.open .curtain.left{transform:translateX(-102%)}
+  .stage.open .curtain.right{transform:translateX(102%)}
+
+  .pull{
+    position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%);
+    padding:9px 18px;
+    border-radius:999px;
+    border:1px solid rgba(240,201,106,.7);
+    background:#050914;
+    color:var(--gold);
+    cursor:pointer;
+    font-size:13px;
+    letter-spacing:.3px;
+    box-shadow:0 14px 32px rgba(0,0,0,.7);
+  }
+  .stage.open .pull{opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.96)}
+
+  .hint{
+    position:absolute;bottom:10px;left:10px;
+    padding:5px 9px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.16);
+    background:#050914d0;
+    color:var(--muted);
+    font-size:11px;
+  }
+
+  body.no-ui .hero{display:none}
+
+  /* ===== CHAT PANEL ===== */
+  .panel{
+    display:flex;flex-direction:column;
+    height:min(82vh,880px);
+    background:var(--panel);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+  }
+  body.no-ui .panel{
+    height:calc(100vh - 40px);
+  }
+
+  .chat-head{
+    padding:10px 12px 8px;
+    border-bottom:1px solid var(--border-soft);
+    background:linear-gradient(180deg,#121a2a,#0a101e);
+  }
+  .chat-head-top{
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:6px;
+  }
+  .chat-head-top h2{
+    margin:0;
+    font-size:15px;
+    letter-spacing:.3px;
+    font-weight:650;
+  }
+  .chat-sub{
+    font-size:11px;color:var(--muted);
+    border-left:2px solid var(--border-soft);
+    padding-left:8px;
+  }
+
+  .controls-row{
+    margin-top:8px;
+    display:flex;flex-wrap:wrap;
+    gap:6px 10px;
+    align-items:center;
+    font-size:12px;
+  }
+  .mode-group{
+    display:flex;align-items:center;gap:6px;
+    padding:4px 6px;
+    border-radius:4px;
+    border:1px solid var(--border-soft);
+    background:#070d1a;
+  }
+  .mode-label{color:var(--muted);font-size:11px}
+  .seg{
+    display:inline-flex;border-radius:4px;overflow:hidden;border:1px solid var(--border);
+  }
+  .seg button{
+    border:0;margin:0;
+    padding:4px 9px;
+    background:#090f1f;
+    color:var(--muted);
+    font-size:11px;
+    cursor:pointer;
+  }
+  .seg button.active{
+    background:linear-gradient(180deg,#1b2740,#111a30);
+    color:var(--gold);
+  }
+
+  .controls-row .spacer{flex:1}
+  body.no-ui .controls-row{display:none}
+  body.no-ui .chat-sub{display:none}
+
+  .chat-log{
+    padding:12px;
+    height:100%;
+    overflow:auto;
+    scroll-behavior:smooth;
+    background:radial-gradient(90% 120% at 0% 0%, #101931 0%, #050914 55%, #02040a 100%);
+  }
+
+  .msg{
+    display:flex;gap:8px;
+    margin:8px 0;
+    opacity:0;
+    transform:translateY(4px);
+  }
+  .msg.pop{opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease}
+  .msg.you{flex-direction:row-reverse}
+  .avatar{
+    width:32px;height:32px;
+    border-radius:6px;
+    border:1px solid var(--border-soft);
+    background:#050914;
+    display:grid;place-items:center;
+    font-size:18px;
+    overflow:hidden;
+  }
+  .bubble{
+    max-width:78%;
+    padding:9px 11px;
+    border-radius:8px;
+    border:1px solid var(--border-soft);
+    background:#0b1223;
+    white-space:pre-wrap;
+    font-size:14px;
+  }
+  .you .bubble{
+    background:#050914;
+  }
+  .meta{
+    margin-top:4px;
+    font-size:11px;
+    color:var(--muted);
+  }
+  .msg.typing .bubble{opacity:.65;font-style:italic}
+
+  .system-note{
+    font-size:11px;color:var(--muted);
+    padding:6px 9px;
+    border-radius:4px;
+    border:1px dashed var(--border-soft);
+    background:rgba(5,9,20,.85);
+    margin-top:4px;
+  }
+
+  .composer{
+    display:flex;gap:8px;
+    padding:9px 10px;
+    border-top:1px solid var(--border-soft);
+    background:linear-gradient(180deg,#070c18,#050914);
+  }
+  .input{
+    flex:1;
+    padding:9px 11px;
+    border-radius:5px;
+    border:1px solid var(--border-soft);
+    background:#050914;
+    color:var(--text);
+    font-size:14px;
+  }
+  .input:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 1px rgba(240,201,106,.25)}
+
+  /* ===== CHIPS / TAGS ===== */
+  .suggest{
+    display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;
+  }
+  .chip{
+    padding:6px 9px;
+    border-radius:999px;
+    border:1px solid var(--border-soft);
+    background:#050914;
+    color:var(--text);
+    cursor:pointer;
+    font-size:11px;
+    opacity:0;transform:translateY(4px);
+  }
+  .chip.show{opacity:1;transform:none;transition:.25s ease}
+
+  .topics{margin-top:6px;border:1px solid var(--border-soft);border-radius:4px;background:#050914;padding:6px 7px}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{
+    padding:5px 8px;border-radius:999px;
+    border:1px solid var(--border-soft);
+    background:#080f1d;
+    color:var(--muted);
+    cursor:pointer;
+    font-size:11px;
+  }
+  .tag:hover{border-color:var(--gold-soft);color:var(--text)}
+
+  /* ===== TOOLTIP ДЛЯ ТЕРМИНОВ ===== */
+  .term{
+    border-bottom:1px dashed rgba(240,201,106,.7);
+    cursor:help;
+  }
+  .term-tip{
+    position:fixed;z-index:40;
+    max-width:260px;
+    padding:7px 9px;
+    border-radius:6px;
+    background:#050914;
+    color:var(--text);
+    font-size:12px;
+    border:1px solid var(--border);
+    box-shadow:0 12px 32px rgba(0,0,0,.9);
+    pointer-events:none;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:1100px){
+    .shell{grid-template-columns:1fr}
+    .hero{min-height:60vh}
+    .stage{height:min(64vh,calc(100vh - 210px))}
+    .panel{height:auto;min-height:60vh}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div>Вопрос по <span style="color:var(--gold)">Конституции Узбекистана</span></div>
+        <div class="muted">Учебный эсперементальный чат</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <button class="btn outline" id="toggleUiBtn" title="Скрыть сцену и лишние элементы">Скрыть интерфейс</button>
+      <button class="btn" id="btnReplay">Повторить занавес</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <!-- СЦЕНА -->
+  <section class="hero" id="hero">
+    <div class="stage" id="stage">
+      <img class="poster" id="heroImg" src="img/K1.jpg" alt="Учебный портрет периода независимости"
+        onerror="this.src='data:image/svg+xml,&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 1600 900&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;g&quot; x1=&quot;0&quot; x2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;%23101a30&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;%23050914&quot;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect width=&quot;100%&quot; height=&quot;100%&quot; fill=&quot;url(#g)&quot;/&gt;&lt;text x=&quot;50%&quot; y=&quot;50%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;%23f0c96a&quot; font-size=&quot;42&quot; font-family=&quot;Arial&quot;&gt;Добавьте фото: img/Karimov.jpg&lt;/text&gt;&lt;/svg&gt;'">
+      <button class="pull" id="openCurtain">Открыть занавес</button>
+      <div class="curtain left"></div>
+      <div class="curtain right"></div>
+      <div class="hint">Данная картинка, сцены сгенерированы с поддержкой ИИ, используеться легкая модель обучения</div>
+    </div>
+  </section>
+
+  <!-- ЧАТ -->
+  <section class="panel" id="panel">
+    <div class="chat-head">
+      <div class="chat-head-top">
+        <h2>Вопрос по Конституции</h2>
+        <button class="btn outline" id="btnToggleTags" style="padding:3px 7px;font-size:11px">Темы ▾</button>
+      </div>
+      <div class="chat-sub">
+        Ответы даны в учебной форме, без политической агитации. Цель — помочь понять содержание
+        <span class="term" data-tip="Основной закон государства, закрепляющий права человека, систему органов власти и основы государственного строя.">Конституции</span>,
+        а не заменить учебник или официальный текст.
+      </div>
+
+      <div class="controls-row">
+        <div class="mode-group">
+          <div class="mode-label">Ответ:</div>
+          <div class="seg" id="answerSeg">
+            <button data-answer="short" class="active">Кратко</button>
+            <button data-answer="long">Подробно</button>
+          </div>
+        </div>
+        <div class="mode-group">
+          <div class="mode-label">Режим:</div>
+          <div class="seg" id="chatSeg">
+            <button data-mode="chat" class="active">Чат</button>
+            <button data-mode="test">Тест</button>
+            <button data-mode="blitz">Блиц&nbsp;30&nbsp;сек</button>
+            <button data-mode="prep">Готовлюсь к тесту</button>
+          </div>
+        </div>
+        <div class="spacer"></div>
+      </div>
+
+      <div class="suggest" id="suggest"></div>
+      <div class="topics" id="topics" hidden>
+        <div class="tags" id="tags"></div>
+      </div>
+    </div>
+
+    <div class="chat-log" id="log"></div>
+
+    <div class="composer">
+      <input class="input" id="input" placeholder="Например: В каком году была принята Конституция Республики Узбекистан?" />
+      <button class="btn" id="send">Спросить</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===== ГЛОБАЛЬНОЕ СОСТОЯНИЕ ===== */
+let answerMode  = 'short';   // 'short' | 'long'
+let chatMode    = 'chat';    // 'chat'  | 'test' | 'blitz' | 'prep'
+let testState   = null;
+let termTooltip = null;
+let isRestoring = false;
+let historyLog  = [];
+
+let teacherConfig = {
+  level: '7-8',
+  testCount: 8
+};
+
+/* ===== БАНК ВОПРОСОВ =====
+   Всё в учебной, нейтральной формулировке
+======================================== */
+const QUESTION_BANK = [
+  {
+    id: 1,
+    q: 'В каком году была принята Конституция Республики Узбекистан?',
+    choices: ['1990','1991','1992','1995'],
+    correct: 2,
+    short: 'Конституция была принята 8 декабря 1992 года.',
+    long: 'Конституция Республики Узбекистан была принята 8 декабря 1992 года. Этот день отмечается как День Конституции и связан с периодом обретения государственной независимости и построения национальной системы органов власти.'
+  },
+  {
+    id: 2,
+    q: 'Что закрепляет Конституция в первую очередь?',
+    choices: [
+      'Только экономические реформы',
+      'Личные сообщения граждан',
+      'Основы государственного строя и права человека',
+      'Только порядок выборов президента'
+    ],
+    correct: 2,
+    short: 'В первую очередь — основы государственного строя и права человека.',
+    long: 'Конституция закрепляет основы государственного строя, систему органов государственной власти и управления, а также права, свободы и обязанности человека и гражданина. Все другие законы и решения органов власти должны соответствовать Конституции.'
+  },
+  {
+    id: 3,
+    q: 'Как называется высший представительный орган государственной власти в Узбекистане?',
+    choices: ['Сенат','Кабинет Министров','Олий Мажлис','Кенгаш махалли'],
+    correct: 2,
+    short: 'Высший представительный орган — Олий Мажлис.',
+    long: 'Олий Мажлис Республики Узбекистан — высший представительный орган государственной власти и парламент. Он осуществляет законодательную власть, принимает законы, вносит изменения в Конституцию и в установленных пределах контролирует деятельность других органов.'
+  },
+  {
+    id: 4,
+    q: 'Какой принцип связан с разделением государственной власти?',
+    choices: [
+      'Единство всех ветвей в одном органе',
+      'Разделение на законодательную, исполнительную и судебную',
+      'Передача власти только международным организациям',
+      'Отсутствие контроля между органами'
+    ],
+    correct: 1,
+    short: 'Принцип — разделение на законодательную, исполнительную и судебную власть.',
+    long: 'Конституция закрепляет принцип разделения власти на три ветви: законодательную, исполнительную и судебную. Это делается, чтобы ни одна ветвь не сосредоточивала всю власть, а между ними действовали система сдержек и противовесов и взаимный контроль.'
+  },
+  {
+    id: 5,
+    q: 'Какая из перечисленных обязанностей прямо связана с Конституцией?',
+    choices: [
+      'Переезжать в другой город каждые пять лет',
+      'Соблюдать Конституцию и законы Республики Узбекистан',
+      'Обязательно получать высшее образование',
+      'Ежегодно писать жалобы в госорганы'
+    ],
+    correct: 1,
+    short: 'Обязанность — соблюдать Конституцию и законы.',
+    long: 'Среди базовых конституционных обязанностей граждан — соблюдать Конституцию и законы Республики Узбекистан, уважать права и свободы других людей, бережно относиться к окружающей среде и общественному имуществу, выполнять установленные налоговые и иные обязанности.'
+  },
+  {
+    id: 6,
+    q: 'К какому историческому периоду относится принятие Конституции Узбекистана?',
+    choices: [
+      'К раннему Средневековью',
+      'К периоду обретения независимости в начале 1990-х',
+      'К эпохе Тимуридов',
+      'К концу XIX века'
+    ],
+    correct: 1,
+    short: 'К периоду обретения независимости в начале 1990-х.',
+    long: 'Принятие Конституции в 1992 году относится к периоду обретения государственной независимости Республики Узбекистан и перехода от союзной системы к национальной модели государственного и правового устройства.'
+  },
+  {
+    id: 7,
+    q: 'Какая структура Конституции действует после реформ 2023 года?',
+    choices: [
+      '3 раздела, 10 глав, 70 статей',
+      '6 разделов, 27 глав, 155 статей',
+      '10 разделов, 50 глав, 200 статей',
+      '1 раздел, 5 глав, 20 статей'
+    ],
+    correct: 1,
+    short: 'Конституция состоит из 6 разделов, 27 глав и 155 статей.',
+    long: 'В действующей редакции Конституция включает Преамбулу и шесть разделов. Они объединяют 27 глав и 155 статей. Такая структура помогает системно распределить нормы о принципах строя, правах и свободах человека, устройстве государства и порядке изменения Конституции.'
+  },
+  {
+    id: 8,
+    q: 'Что означает верховенство Конституции?',
+    choices: [
+      'Любой подзаконный акт выше Конституции',
+      'Конституция действует только при чрезвычайном положении',
+      'Конституция имеет высшую юридическую силу',
+      'Конституция применяется только к иностранным гражданам'
+    ],
+    correct: 2,
+    short: 'Конституция имеет высшую юридическую силу.',
+    long: 'Верховенство Конституции означает, что именно она имеет высшую юридическую силу. Все законы, указы и другие нормативные акты должны соответствовать её нормам. Если возникает противоречие, приоритет остаётся за Конституцией.'
+  },
+  {
+    id: 9,
+    q: 'Как в учебном контексте описывают роль первого президента в связи с Конституцией?',
+    choices: [
+      'Только как автора одного закона',
+      'Как государственного деятеля периода становления независимого государства',
+      'Как военачальника средневековой армии',
+      'Как местного чиновника махалли'
+    ],
+    correct: 1,
+    short: 'Как государственного деятеля периода становления независимого государства.',
+    long: 'В учебном контексте первый президент рассматривается как государственный деятель периода обретения независимости и формирования национальных институтов, в том числе принятия Конституции и базовых законов. Оценка его деятельности опирается на разные источники и изучается без политической агитации.'
+  },
+  {
+    id: 10,
+    q: 'Какие основные группы прав человека выделяются в Конституции?',
+    choices: [
+      'Только политические права',
+      'Только социальные права',
+      'Личные, политические, экономические и социальные права',
+      'Только право на образование'
+    ],
+    correct: 2,
+    short: 'Личные, политические, экономические и социальные права.',
+    long: 'Конституция закрепляет широкий спектр прав: личные (право на жизнь, честь и достоинство, неприкосновенность личности), политические (участие в управлении делами государства, участие в выборах), экономические и социальные (право на труд, отдых, социальную защиту, образование) и культурные права.'
+  },
+  /* --- Дополнительные учебные вопросы про Каримова и Мирзиёева --- */
+  {
+    id: 11,
+    q: 'Как кратко описывают в учебном курсе период руководства И. А. Каримова?',
+    choices: [
+      'Как эпоху раннего Средневековья',
+      'Как период становления независимого государства и первых реформ',
+      'Как управление только одним городом',
+      'Как деятельность в сфере спорта'
+    ],
+    correct: 1,
+    short: 'Период становления независимого государства и первых реформ.',
+    long: 'В учебном курсе период руководства Ислама Абдуганиевича Каримова рассматривается как этап становления независимого государства: провозглашение независимости, принятие Конституции, формирование национальных органов власти, выработка экономической модели и внешнеполитических ориентиров.'
+  },
+  {
+    id: 12,
+    q: 'Как нейтрально описывают в учебных материалах период Ш. М. Мирзиёева?',
+    choices: [
+      'Как эпоху ранних ханств',
+      'Как период реформ государственного управления и обновления законодательства',
+      'Как исключительно военную кампанию',
+      'Как управление одной махаллей'
+    ],
+    correct: 1,
+    short: 'Период реформ государственного управления и обновления законодательства.',
+    long: 'Период Шавката Миромоновича Мирзиёева в учебных материалах описывают как этап реформ государственного управления, экономики, социальной сферы и прав человека. Отдельно рассматриваются программы модернизации, «Стратегия действий» и конституционные изменения, проводимые в правовом поле.'
+  },
+  {
+    id: 13,
+    q: 'Что в общих чертах связано с конституционными реформами 2017–2023 годов?',
+    choices: [
+      'Отмена разделения властей',
+      'Расширение прав и свобод, уточнение полномочий органов власти',
+      'Отмена всех судов',
+      'Отказ от выборов'
+    ],
+    correct: 1,
+    short: 'Расширение прав и свобод и уточнение полномочий органов власти.',
+    long: 'Конституционные изменения конца 2010-х – начала 2020-х годов в общих чертах связаны с расширением перечня прав и свобод граждан, уточнением полномочий разных ветвей власти, усилением внимания к местному самоуправлению и социальным гарантиям. Конкретное содержание изучается по тексту Конституции и официальным материалам.'
+  },
+  {
+    id: 14,
+    q: 'Как учебный курс предлагает сравнивать периоды руководства разных президентов Узбекистана?',
+    choices: [
+      'Только по личным симпатиям',
+      'По набору принципов и реформ в правовом, экономическом и социальном плане',
+      'Через обсуждение в социальных сетях',
+      'Исключительно по внешнему виду'
+    ],
+    correct: 1,
+    short: 'По принципам и реформам в правовом, экономическом и социальном плане.',
+    long: 'В учебном формате сравнение периодов руководства разными президентами строится не на личных оценках, а на анализе документов и фактов: какие правовые акты были приняты, как менялись права и свободы граждан, какие реформы проводились в экономике, социальной сфере, системе управления и внешней политике.'
+  },
+  {
+    id: 15,
+    q: 'Как в учебных материалах объясняют понятие «узбекская модель» в связи с первым президентом?',
+    choices: [
+      'Как личное хобби',
+      'Как набор принципов постепенных реформ в переходный период',
+      'Как название спортивной команды',
+      'Как новый вид налогов'
+    ],
+    correct: 1,
+    short: 'Набор принципов постепенных реформ в переходный период.',
+    long: '«Узбекская модель» описывают как комплекс принципов перехода к рыночной экономике в начале независимости: экономика выше политики, государство — главный реформатор, верховенство закона, сильная социальная защита, поэтапность реформ. В учебных курсах её рассматривают как одну из возможных стратегий выхода из командной системы.'
+  },
+  {
+    id: 16,
+    q: 'Как описывают роль президента в действующей Конституции?',
+    choices: [
+      'Президент не упоминается в Конституции',
+      'Президент — один из ключевых конституционных органов государственной власти',
+      'Президент выполняет только церемониальные функции без полномочий',
+      'Президент назначается пожизненно традицией'
+    ],
+    correct: 1,
+    short: 'Президент — один из ключевых конституционных органов государственной власти.',
+    long: 'В Конституции президент рассматривается как глава государства и один из ключевых конституционных органов. Его полномочия связаны с представлением государства внутри страны и на международной арене, назначениями, подписанием законов и взаимодействием с парламентом и правительством в рамках разделения властей.'
+  }
+];
+
+/* Удобный помощник: получить вопрос по id */
+function getQ(id){
+  return QUESTION_BANK.find(q => q.id === id) || null;
+}
+
+/* ===== ПЕРСОНА ДЛЯ ЧАТА ===== */
+const persona = {
+  name: 'Учебный помощник',
+  greetings: [
+    'Здравствуйте! Я учебный бот по Конституции Республики Узбекистан и современному государственному устройству. Можно спросить про статьи, права, обязанности, а также про периоды Каримова и Мирзиёева.',
+    'Добрый день! Помогаю разбираться с Конституцией, её структурой, правами человека и реформами разных лет. Вопросы по первому президенту и действующим реформам тоже можно задавать в учебной форме.',
+    'Привет! Спросите про принятие Конституции, разделение властей, Олий Мажлис, а также про то, как в учебных курсах описывают периоды Каримова и Мирзиёева.'
+  ],
+  fallbackConst: [
+    'Вижу, что вопрос связан с Конституцией или политическим устройством, но он довольно общий. Уточните: про права и обязанности, структуру органов власти, роль президента или конкретные реформы?',
+    'Чтобы ответить точнее, полезно сузить тему: права человека, обязанности граждан, парламент, президент, суды или конституционные реформы 2017–2023 годов?',
+    'Вопрос затрагивает Конституцию и политику государства. Попробуйте сформулировать его как учебный: например, «какие права закреплены…», «какая роль президента по Конституции…», «какие изменения внесли последними реформами?».'
+  ],
+  fallbackOther: [
+    'Этот вопрос выходит за рамки учебного сценария. Попробуйте задать вопрос про Конституцию, права человека, органы власти или периоды Каримова и Мирзиёева.',
+    'Я настроен на учебные вопросы по Конституции и современному государственному устройству. Пожалуйста, сформулируйте вопрос в этих рамках.',
+    'Фокус этого чата — Конституция Республики Узбекистан, её статьи и связанные с ней реформы. Спросите, например, про права, обязанности или роль президента.'
+  ]
+};
+
+/* ===== УТИЛИТЫ ===== */
+const $  = sel => document.querySelector(sel);
+const log = $('#log');
+const input = $('#input');
+const sendBtn = $('#send');
+const suggest = $('#suggest');
+
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+function avatarImg(kind){
+  const fallback = kind === 'you' ? '🙂' : '📘';
+  return `<span>${fallback}</span>`;
+}
+
+function addMsg(who,text){
+  const side = who === 'you' ? 'you' : 'they';
+  const el = document.createElement('div');
+  el.className = `msg ${side}`;
+  el.innerHTML = `
+    <div class="avatar">${avatarImg(who)}</div>
+    <div>
+      <div class="bubble">${text}</div>
+      <div class="meta">${who==='you' ? 'Вы' : 'Учебный бот'}</div>
+    </div>`;
+  log.appendChild(el);
+  requestAnimationFrame(()=> el.classList.add('pop'));
+  log.scrollTop = log.scrollHeight;
+  historyLog.push({who,text,ts:Date.now()});
+}
+
+function typeIndicator(){
+  const el = document.createElement('div');
+  el.className = 'msg they typing';
+  el.innerHTML = `
+    <div class="avatar">${avatarImg('they')}</div>
+    <div>
+      <div class="bubble">Печатает…</div>
+      <div class="meta">Учебный бот</div>
+    </div>`;
+  log.appendChild(el);
+  requestAnimationFrame(()=> el.classList.add('pop'));
+  log.scrollTop = log.scrollHeight;
+  return el;
+}
+
+/* ===== ССЫЛКИ НА КОНСТИТУЦИЮ ===== */
+function buildLinksAnswer(){
+  return '' +
+    'Полный текст Конституции удобнее всего читать на официальных ресурсах:\n\n' +
+    '• Официальный сайт Конституции: ' +
+      '<a href="https://constitution.uz/ru" target="_blank" rel="noopener">constitution.uz (русская версия)</a>\n' +
+    '• Электронная база нормативных актов: ' +
+      '<a href="https://lex.uz/docs/6445147" target="_blank" rel="noopener">lex.uz/docs/6445147</a>\n' +
+    '• Английская версия: ' +
+      '<a href="https://constitution.uz/en" target="_blank" rel="noopener">constitution.uz/en</a>\n\n' +
+    'На уроке всегда опирайтесь на последнюю действующую редакцию и сопоставляйте с учебником.';
+}
+
+/* ===== ОБЩЕЕ ОБЗОРНОЕ ОБЪЯСНЕНИЕ ===== */
+function genericConstitutionOverview(){
+  return '' +
+    'Если совсем кратко, Конституция Республики Узбекистан:\n' +
+    '• принята 8 декабря 1992 года в период обретения независимости;\n' +
+    '• в обновлённой редакции состоит из 6 разделов, 27 глав и 155 статей;\n' +
+    '• закрепляет основы государственного строя, систему органов власти, права и обязанности человека и гражданина;\n' +
+    '• периодически обновляется через конституционные законы (в том числе реформами 2017–2023 годов).\n\n' +
+    'Можно задать более точный вопрос: про права и обязанности, парламент, президента, суды или конкретные реформы.';
+}
+
+/* ===== ОТДЕЛЬНО: КАРИМОВ И МИРЗИЁЕВ В УЧЕБНОМ ФОРМАТЕ ===== */
+function answerAboutKarimov(text){
+  const q = text.toLowerCase();
+
+  // короткий вариант «кто такой»
+  if(/кто такой|кто он|кратко/.test(q)){
+    return '' +
+      'В учебном курсе Ислам Абдуганиевич Каримов рассматривается как первый президент независимого Узбекистана и государственный деятель периода 1990–2010-х годов.\n' +
+      'Основные акценты в учебниках:\n' +
+      '• участие в процессе провозглашения независимости и формировании национальных органов власти;\n' +
+      '• принятие Конституции 1992 года и базовых законов;\n' +
+      '• выработка «узбекской модели» перехода к рыночной экономике и собственной внешней политики.\n\n' +
+      'Оценка его роли даётся через анализ документов и разных источников, без политической агитации.';
+  }
+
+  if(/роль|значен/i.test(q)){
+    const qa = getQ(9);
+    return qa ? qa.long : 'В учебном контексте первый президент описывается как государственный деятель периода становления независимого Узбекистана и принятия Конституции.';
+  }
+
+  if(/узбекск.*модель/.test(q)){
+    const qa = getQ(15);
+    return qa ? qa.long : '«Узбекская модель» в учебниках описывается как вариант постепенного перехода к рынку с акцентом на социальную защиту и поэтапность.';
+  }
+
+  // общий учебный ответ
+  const qa = getQ(11);
+  return qa ? qa.long : 'Период руководства первым президентом рассматривается как этап становления независимого государства, принятия Конституции и формирования основных институтов власти.';
+}
+
+function answerAboutMirziyoyev(text){
+  const q = text.toLowerCase();
+
+  if(/кто такой|кто он|кратко/.test(q)){
+    return '' +
+      'Шавкат Миромонович Мирзиёев в учебных материалах описывается как государственный деятель, занимавший пост премьер-министра, а затем президента Республики Узбекистан.\n' +
+      'Акценты в учебном курсе:\n' +
+      '• проведение программ реформ в государственном управлении, экономике и социальной сфере;\n' +
+      '• курс на расширение международного сотрудничества и открытости;\n' +
+      '• участие в инициировании конституционных изменений и обновлении законодательства.\n\n' +
+      'Все оценки даются через документы и статистику, без агитационных выводов.';
+  }
+
+  if(/реформ|обновлени|новый узбекистан|стратегия действий|2017|2023/.test(q)){
+    const qa = getQ(13);
+    return qa ? qa.long : 'Конституционные реформы конца 2010-х – начала 2020-х годов в общих чертах связаны с расширением прав и свобод и уточнением полномочий органов власти.';
+  }
+
+  const qa = getQ(12);
+  return qa ? qa.long : 'Период Мирзиёева в учебных материалах описывается как этап реформ государственного управления, экономики и социальной сферы.';
+}
+
+function answerComparePeriods(){
+  const qa = getQ(14);
+  const base = qa ? qa.long : '';
+  return base + '\n\nНа уроках обычно предлагают сравнивать периоды по конкретным показателям: какие статьи Конституции появлялись, как менялась система органов власти, какие права и гарантии усиливались, как развивалась экономика и внешняя политика.';
+}
+
+/* ===== МЭППИНГ ВОПРОС → КОНКРЕТНЫЙ QA ===== */
+function findQAForQuestion(qText){
+  const q = qText.toLowerCase();
+
+  // ссылки
+  if (/(ссылк|где.*прочита|полный.*текст|официальн.*текст|скачать.*конституц)/i.test(qText)){
+    return { type:'links' };
+  }
+
+  // базовые конституционные вопросы
+  if(/год.*конституц|когда.*конституц/.test(q)) return { type:'qa', qa: getQ(1) };
+  if(/конституц.*что|что.*закрепля.*конституц|основн.*содержан.*конституц/.test(q)) return { type:'qa', qa: getQ(2) };
+  if(/олий.*мажлис|парламент|представит.*орган/i.test(q))    return { type:'qa', qa: getQ(3) };
+  if(/разделени[ея].*власт|ветв[иь].*власт/i.test(q))        return { type:'qa', qa: getQ(4) };
+  if(/обязанност(ь|и).*граждан/i.test(q))                    return { type:'qa', qa: getQ(5) };
+  if(/период.*принятия|контекст.*1992|независимост.*1990/i.test(q)) return { type:'qa', qa: getQ(6) };
+  if(/структур[ау].*конституц|сколько.*раздел|сколько.*глав|сколько.*статей/i.test(q)) return { type:'qa', qa: getQ(7) };
+  if(/верховенств.*конституц|высш.*юридическ.*сил/i.test(q)) return { type:'qa', qa: getQ(8) };
+  if(/права.*человека|какие.*права.*закрепл.*конституц/i.test(q)) return { type:'qa', qa: getQ(10) };
+
+  // периоды Каримова / Мирзиёева
+  if(/каримов|ислам абдуганиевич|первый президент/i.test(q)){
+    return { type:'person-karimov' };
+  }
+  if(/мирзи(ё|е)ев|мерзияев|шавкат мирзи|ш\.?\s*м\.?\s*мирзи/i.test(q)){
+    return { type:'person-mirziyoyev' };
+  }
+  if(/сравн.*период|сравн.*президент(ов|а)|сравни.*каримов.*мирзи(ё|е)ев/i.test(q)){
+    return { type:'compare-periods' };
+  }
+
+  // узбекская модель
+  if(/узбекск.*модель/i.test(q)){
+    return { type:'qa', qa: getQ(15) };
+  }
+
+  // роль президента по Конституции
+  if(/роль.*президент|полномоч.*президент|президент.*по конституц/i.test(q)){
+    return { type:'qa', qa: getQ(16) };
+  }
+
+  return null;
+}
+
+function formatAnswerFromQA(qObj){
+  return answerMode === 'short' ? qObj.short : qObj.long;
+}
+
+/* ===== ЛОГИКА ЧАТА ===== */
+function handleChatQuestion(text){
+  const info = findQAForQuestion(text);
+  const qLower = text.toLowerCase();
+
+  if(info){
+    if(info.type === 'links')           return buildLinksAnswer();
+    if(info.type === 'qa' && info.qa)   return formatAnswerFromQA(info.qa);
+    if(info.type === 'person-karimov')  return answerAboutKarimov(text);
+    if(info.type === 'person-mirziyoyev') return answerAboutMirziyoyev(text);
+    if(info.type === 'compare-periods') return answerComparePeriods();
+  }
+
+  // более общие блоки
+  if(/раздел.*конституц|как.*устроен[ао]?.*конституц/i.test(text)){
+    return genericConstitutionOverview();
+  }
+
+  if(/какие.*права.*есть.*у.*граждан|основн.*права.*граждан/i.test(text)){
+    const qa = getQ(10);
+    return qa ? qa.long : genericConstitutionOverview();
+  }
+
+  if(/какие.*обязанности.*есть.*у.*граждан|обязанност(ь|и).*по конституц/i.test(text)){
+    const qa = getQ(5);
+    return qa ? qa.long : 'Основная обязанность — соблюдать Конституцию и законы, уважать права других людей и выполнять установленные законом требования.';
+  }
+
+  if(/что такое конституция|зачем нужна конституция/i.test(text)){
+    return '' +
+      'Конституция — это основной закон государства. Она закрепляет:\n' +
+      '• как устроено государство и органы власти;\n' +
+      '• какие права, свободы и обязанности есть у человека и гражданина;\n' +
+      '• на каких принципах строится демократия и правовое государство.\n\n' +
+      'Все остальные законы и решения органов власти должны соответствовать Конституции.';
+  }
+
+  // если в вопросе нет слова «конституция» и нет фамилий — общий фолбэк
+  if(!/конституц|каримов|мирзи(ё|е)ев|мерзияев/i.test(qLower)){
+    return rand(persona.fallbackOther);
+  }
+
+  // видно, что про Конституцию/государство, но не распознано
+  return genericConstitutionOverview() + '\n\n' + rand(persona.fallbackConst);
+}
+
+/* ===== ТЕСТ / БЛИЦ ===== */
+function shuffle(arr){
+  const a = clone(arr);
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function startTest(mode){
+  const pool = shuffle(QUESTION_BANK).slice(0, teacherConfig.testCount);
+  testState = {
+    mode,
+    questions: pool,
+    index: 0,
+    correct: 0,
+    startedAt: Date.now(),
+    blitzDeadline: mode==='blitz' ? Date.now()+30000 : null
+  };
+  const intro = mode==='test'
+    ? 'Режим «Тест». Отвечайте, выбирая вариант ответа (буква A–D или цифры 1–4).'
+    : 'Режим «Блиц 30 сек». За 30 секунд попробуйте ответить на как можно больше вопросов. Введите букву или номер варианта.';
+  addMsg('they', intro);
+  askCurrentQuestion();
+}
+
+function formatQuestion(qObj,index,total){
+  const letters = ['A','B','C','D'];
+  const choicesText = qObj.choices.map((c,i)=>`${letters[i]}) ${c}`).join('\n');
+  return `Вопрос ${index}/${total}:\n${qObj.q}\n\n${choicesText}`;
+}
+
+function askCurrentQuestion(){
+  if(!testState) return;
+  const {questions,index} = testState;
+  if(index >= questions.length){
+    finishTest();
+    return;
+  }
+  const qObj = questions[index];
+  addMsg('they', formatQuestion(qObj, index+1, questions.length));
+}
+
+function finishTest(){
+  if(!testState) return;
+  const total   = testState.questions.length;
+  const correct = testState.correct;
+  const spent   = Math.round((Date.now()-testState.startedAt)/1000);
+  const modeLabel = testState.mode==='blitz' ? 'Блиц' : 'Тест';
+  const result = `${modeLabel} завершён.\nВерных ответов: ${correct} из ${total}.\nВремя: ${spent} сек.\n\nМожно продолжить в режиме обычного чата или запустить новый тест.`;
+  addMsg('they', result);
+  testState = null;
+  setChatMode('chat');
+}
+
+function handleTestAnswer(text){
+  if(!testState){
+    return 'Сначала включите режим «Тест» или «Блиц 30 сек» в верхней панели.';
+  }
+  if(testState.mode==='blitz' && Date.now() > testState.blitzDeadline){
+    const msg = 'Время блица вышло. Подвожу итог…';
+    finishTest();
+    return msg;
+  }
+
+  const t = text.trim().toLowerCase();
+  if(!t){
+    return 'Введите букву варианта (A–D) или номер (1–4).';
+  }
+
+  const qObj = testState.questions[testState.index];
+  const correctIndex = qObj.correct;
+  const letters = ['a','b','c','d'];
+  let chosen = null;
+
+  if(['1','2','3','4'].includes(t[0])){
+    chosen = parseInt(t[0],10)-1;
+  }else{
+    const idx = letters.indexOf(t[0]);
+    if(idx !== -1) chosen = idx;
+  }
+
+  if(chosen === null){
+    return 'Не удалось распознать ответ. Напишите, например, «2» или «B».';
+  }
+
+  let reply;
+  if(chosen === correctIndex){
+    testState.correct++;
+    reply = 'Верно! ' + qObj.short;
+  }else{
+    const correctText = qObj.choices[correctIndex];
+    reply = `Неверно. Правильный вариант: ${correctIndex+1}) ${correctText}.\n${qObj.short}`;
+  }
+
+  testState.index++;
+  if(testState.mode==='blitz' && Date.now()>testState.blitzDeadline){
+    reply += '\n\nВремя блица завершилось. Сейчас подведу итог.';
+    finishTest();
+    return reply;
+  }
+
+  if(testState.index >= testState.questions.length){
+    reply += '\n\nЭто был последний вопрос.';
+    setTimeout(finishTest,400);
+  }else{
+    reply += '\n\nСледующий вопрос…';
+    setTimeout(askCurrentQuestion,350);
+  }
+  return reply;
+}
+
+/* ===== РЕЖИМ «ГОТОВЛЮСЬ К ТЕСТУ» ===== */
+function showPrepSheet(){
+  const lines = QUESTION_BANK.map((q,i)=>{
+    return `${i+1}. ${q.q}\nОтвет: ${q.short}`;
+  }).join('\n\n');
+  addMsg(
+    'they',
+    'Режим «Готовлюсь к тесту».\nНиже — типичные вопросы и краткие ответы. Используйте как материал для повторения:\n\n' +
+    lines +
+    '\n\nПосле повторения можно включить режим «Тест» или «Блиц 30 сек».'
+  );
+}
+
+/* ===== ОТПРАВКА ===== */
+function send(){
+  const q = (input.value||'').trim();
+  if(!q) return;
+  addMsg('you', q);
+  input.value = '';
+
+  sendBtn.disabled = true;
+  const typing = typeIndicator();
+
+  let answer;
+  if(chatMode === 'chat'){
+    answer = handleChatQuestion(q);
+  }else if(chatMode === 'test' || chatMode === 'blitz'){
+    answer = handleTestAnswer(q);
+  }else{
+    answer = 'Режим «Готовлюсь к тесту» уже выдал материалы выше. Можно пролистать чат и повторить.';
+  }
+
+  const delay = 350 + Math.min(1400, Math.max(450, answer.length*8));
+  setTimeout(()=>{
+    typing.remove();
+    addMsg('they', answer);
+    sendBtn.disabled = false;
+    input.focus();
+  }, delay);
+}
+
+/* ===== UI: РЕЖИМЫ И ДЛИНА ОТВЕТА ===== */
+function setAnswerMode(mode){
+  answerMode = mode;
+  const seg = $('#answerSeg');
+  if(!seg) return;
+  const btns = [...seg.querySelectorAll('button[data-answer]')];
+  btns.forEach(b=> b.classList.toggle('active', b.dataset.answer===mode));
+}
+
+function setChatMode(mode){
+  chatMode = mode;
+  const seg = $('#chatSeg');
+  if(seg){
+    const btns = [...seg.querySelectorAll('button[data-mode]')];
+    btns.forEach(b=> b.classList.toggle('active', b.dataset.mode===mode));
+  }
+
+  if(mode==='chat') return;
+
+  if(mode==='test' || mode==='blitz'){
+    startTest(mode);
+  }else if(mode==='prep'){
+    showPrepSheet();
+    chatMode = 'chat';
+    if(seg){
+      const btns = [...seg.querySelectorAll('button[data-mode]')];
+      btns.forEach(b=> b.classList.toggle('active', b.dataset.mode==='chat'));
+    }
+  }
+}
+
+/* ===== SUGGESTIONS & TAGS ===== */
+(persona.greetings.slice(0,3)).forEach((txt,i)=>{
+  const b = document.createElement('button');
+  b.className = 'chip';
+  b.textContent = i === 0 ? 'С чего начать?' : txt.split('.')[0] + '…';
+  b.onclick = ()=>{
+    input.value = 'Расскажи кратко про Конституцию Республики Узбекистан.';
+    send();
+  };
+  suggest.appendChild(b);
+  setTimeout(()=> b.classList.add('show'), 120 + i*90);
+});
+
+const tagsBox = $('#tags');
+if(tagsBox){
+  [
+    ['Ключевые даты','Назови ключевые даты принятия и обновления Конституции.'],
+    ['Права человека','Какие основные права человека закреплены в Конституции?'],
+    ['Обязанности','Какие обязанности гражданина указаны в Конституции?'],
+    ['Парламент','Что такое Олий Мажлис и как он работает по Конституции?'],
+    ['Президент','Какова роль президента по Конституции?'],
+    ['Каримов','Кратко расскажи о роли И. А. Каримова в истории независимости.'],
+    ['Мирзиёев','Кратко расскажи о периоде реформ при Ш. М. Мирзиёеве.'],
+    ['Где почитать?','Где можно прочитать полный текст Конституции?']
+  ].forEach(([label,question])=>{
+    const t = document.createElement('button');
+    t.className = 'tag';
+    t.textContent = label;
+    t.onclick = ()=>{ input.value = question; send(); };
+    tagsBox.appendChild(t);
+  });
+}
+
+const btnToggleTags = $('#btnToggleTags');
+if(btnToggleTags){
+  btnToggleTags.onclick = ()=>{
+    const box = $('#topics');
+    if(!box) return;
+    const hidden = box.hasAttribute('hidden');
+    if(hidden){
+      box.removeAttribute('hidden');
+      btnToggleTags.textContent = 'Темы ▴';
+    }else{
+      box.setAttribute('hidden','');
+      btnToggleTags.textContent = 'Темы ▾';
+    }
+  };
+}
+
+/* ===== КНОПКИ / СЦЕНА / ИНТЕРФЕЙС ===== */
+sendBtn.onclick = send;
+input.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    e.preventDefault();
+    send();
+  }
+});
+
+function openCurtains(){ const st = $('#stage'); if(st) st.classList.add('open'); }
+function resetCurtains(){ const st = $('#stage'); if(st) st.classList.remove('open'); }
+const btnOpen = $('#openCurtain');
+if(btnOpen) btnOpen.onclick = openCurtains;
+const btnReplay = $('#btnReplay');
+if(btnReplay) btnReplay.onclick = ()=>{ resetCurtains(); setTimeout(openCurtains,220); };
+setTimeout(openCurtains,800);
+
+const toggleUiBtn = $('#toggleUiBtn');
+if(toggleUiBtn){
+  toggleUiBtn.onclick = ()=>{
+    const body = document.body;
+    const on = body.classList.toggle('no-ui');
+    toggleUiBtn.textContent = on ? 'Показать интерфейс' : 'Скрыть интерфейс';
+  };
+}
+
+/* переключатели Answer / Mode */
+const answerSeg = $('#answerSeg');
+if(answerSeg){
+  answerSeg.addEventListener('click',e=>{
+    const btn = e.target.closest('button[data-answer]');
+    if(!btn) return;
+    setAnswerMode(btn.dataset.answer);
+  });
+}
+
+const chatSeg = $('#chatSeg');
+if(chatSeg){
+  chatSeg.addEventListener('click',e=>{
+    const btn = e.target.closest('button[data-mode]');
+    if(!btn) return;
+    setChatMode(btn.dataset.mode);
+  });
+}
+
+/* стартовое приветствие */
+addMsg('they', rand(persona.greetings));
+
+/* ===== TOOLTIP ДЛЯ .term ===== */
+document.body.addEventListener('mouseover', e=>{
+  const t = e.target.closest('.term');
+  if(!t) return;
+  const tip = t.getAttribute('data-tip');
+  if(!tip) return;
+
+  if(termTooltip){ termTooltip.remove(); termTooltip = null; }
+  const box = document.createElement('div');
+  box.className = 'term-tip';
+  box.textContent = tip;
+  document.body.appendChild(box);
+
+  const rect  = t.getBoundingClientRect();
+  const bRect = box.getBoundingClientRect();
+  const top   = rect.bottom + 8;
+  let left    = rect.left + rect.width/2 - bRect.width/2;
+  left = Math.max(12, Math.min(left, window.innerWidth - bRect.width - 12));
+
+  box.style.top  = `${top}px`;
+  box.style.left = `${left}px`;
+  termTooltip    = box;
+});
+
+document.body.addEventListener('mouseout', e=>{
+  if(!termTooltip) return;
+  const related = e.relatedTarget;
+  if(related && related.closest && related.closest('.term-tip')) return;
+  termTooltip.remove();
+  termTooltip = null;
+});
+</script>
+
+</body>
+</html>
+
